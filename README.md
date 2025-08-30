@@ -61,7 +61,7 @@ python karmeros.py -d exemplo.com
 [✔] WHOIS disponível
 [✔] DNS ativo
 [✖] SSL inválido
-```bash
+```
 
 ---
 
