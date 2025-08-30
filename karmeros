@@ -1,0 +1,52 @@
+#!/bin/bash
+
+#clear
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+CYAN='\033[0;36m'
+NC='\033[0m' # cor nula
+
+param1=$1
+param2=$2
+
+link(){
+	bash tools/user_search.sh $param2
+}
+
+
+search_ip(){
+	bash tools/search_ip.sh $param2
+}
+
+
+bash utils/banner.sh
+
+if [ -n "$param1" ]; then 
+	case $param1 in	
+		"--link"|"-l")
+			if [ -n "$param2" ]; then
+				link
+			else 
+				echo "Para esse parámetro você precisa de um username"
+			fi
+		;;
+
+		"--search"|"-s")
+										
+			if [ -n "$param2" ]; then
+				search_ip
+			else
+				echo "Para esse parámetro você precisa de uma url"
+			fi
+		;;
+		*)
+
+		echo "Opção Inválida!"
+		;;
+	esac
+else
+	bash utils/help.sh
+fi
